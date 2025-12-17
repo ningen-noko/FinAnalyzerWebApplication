@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управление доходами - FinAnalyzer</title>
+    <link rel="stylesheet" href="/css/public/style.css">
+    <link rel="stylesheet" href="/css/private/control-panel-page.css">
+    <link rel="stylesheet" href="/css/public/responsive.css">
+    <link rel="stylesheet" href="/css/fragments/sidebar-fragment.css">
+    <link rel="stylesheet" href="/css/private/charts.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">
+                <div class="logo-icon">FA</div>
+                <span>FinAnalyzer</span>
+            </a>
+            <div class="nav-links">
+                <a href="/control-panel" class="btn btn-outline">Панель управления</a>
+                <a href="profile.html" class="btn">Профиль</a>
+                <a href="/logout" class="btn btn-accent">Выйти</a>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-menu">
+        <div class="mobile-menu-content">
+            <a href="/">Панель управления</a>
+            <a href="profile.html">Профиль</a>
+            <a href="/logout">Выйти</a>
+        </div>
+    </div>
+
+    <div class="overlay"></div>
+
+
+    <div class="main-container">
+
+        <div th:replace="fragments/sidebar-fragment.html :: sidebar-fragment (firstName=${firstName}, lastName=${lastName}, menuItem='income-panel')"></div>
+
+        <div class="main-content">
+            <div class="page-header">
+                <h1>Управление доходами</h1>
+                <p>Добавляйте, редактируйте и анализируйте ваши доходы</p>
+            </div>
+
+            <div class="form-container">
+                <h2 class="form-title">Добавить новый доход</h2>
+                <form action="income/add-income" method="post" id="incomeForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="incomeSource">Источник дохода</label>
+                            <select id="incomeSource" name="source" class="form-control" required>
+                                <option value="">Выберите источник</option>
+                                <option value="SALARY">Зарплата</option>
+                                <option value="FREELANCE">Фриланс</option>
+                                <option value="INVESTMENT">Инвестиционный доход</option>
+                                <option value="RENTAL">Арендная плата</option>
+                                <option value="BUSINESS">Бизнес</option>
+                                <option value="OTHER">Другое</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="incomeAmount">Сумма (₽)</label>
+                            <input type="number" id="incomeAmount" name="sum" class="form-control" placeholder="0" min="0" step="0.01" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="incomeDate">Дата получения</label>
+                            <input type="date" id="incomeDate" name="date" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="incomeFrequency">Периодичность</label>
+                            <select id="incomeFrequency" name="frequency" class="form-control" required>
+                                <option value="ONCE">Однократно</option>
+                                <option value="WEEKLY">Еженедельно</option>
+                                <option value="MONTHLY" selected>Ежемесячно</option>
+                                <option value="QUARTERLY">Ежеквартально</option>
+                                <option value="YEARLY">Ежегодно</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="incomeDescription">Описание</label>
+                        <textarea id="incomeDescription" name="description" class="form-control" rows="3" placeholder="Подробное описание дохода"></textarea>
+                    </div>
+
+<!--                    <div class="form-group">-->
+<!--                        <label for="incomeAttachment">Прикрепить документ</label>-->
+<!--                        <input type="file" id="incomeAttachment" class="form-control" accept=".pdf,.jpg,.png,.doc,.docx">-->
+<!--                        <small class="form-text">Можно прикрепить скан договора, квитанции или другого документа</small>-->
+<!--                    </div>-->
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">Добавить доход</button>
+                        <button type="reset" class="btn-cancel">Очистить форму</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="chart-container">
+                <h2 class="form-title">Анализ доходов по категориям</h2>
+
+                <div class="chart-wrapper">
+                    <!-- Круговая диаграмма -->
+                    <div class="pie-chart" id="incomePieChart">
+                        <!-- Сегменты диаграммы -->
+                        <div class="pie-segment segment-1"></div>
+                        <div class="pie-segment segment-2"></div>
+                        <div class="pie-segment segment-3"></div>
+                        <div class="pie-segment segment-4"></div>
+
+                        <!-- Центр диаграммы -->
+                        <div class="pie-center">
+                            <div class="pie-center-value">₽153000</div>
+                            <div class="pie-center-label">Всего доходов</div>
+                        </div>
+                    </div>
+
+                    <!-- Легенда диаграммы -->
+                    <div class="chart-legend">
+                        <h3 class="legend-title">Распределение доходов</h3>
+                        <ul class="legend-list">
+                            <li class="legend-item" data-segment="1">
+                                <div class="legend-color legend-color-1"></div>
+                                <div class="legend-content">
+                                    <div class="legend-label">Зарплата</div>
+                                    <div class="legend-value">
+                                        <span>₽85,000</span>
+                                        <span class="legend-percentage">55%</span>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Дополнительная информация -->
+                <div class="chart-info">
+                    <div class="info-item">
+                        <span class="info-value">₽153,500</span>
+                        <span class="info-label">Общая сумма</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-value">4</span>
+                        <span class="info-label">Категории</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-value">₽85,000</span>
+                        <span class="info-label">Максимальная</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-value">₽3,500</span>
+                        <span class="info-label">Минимальная</span>
+                    </div>
+                </div>
+
+                <!-- Элементы управления -->
+                <div class="chart-controls">
+                    <button class="chart-btn active" id="chartPieBtn">
+                        <i class="fas fa-chart-pie"></i> Круговая
+                    </button>
+                    <button class="chart-btn" id="chartBarBtn">
+                        <i class="fas fa-chart-bar"></i> Столбчатая
+                    </button>
+                    <button class="chart-btn" id="chartRefreshBtn">
+                        <i class="fas fa-sync-alt"></i> Обновить
+                    </button>
+                    <button class="chart-btn" id="chartExportBtn">
+                        <i class="fas fa-download"></i> Экспорт
+                    </button>
+                </div>
+
+                <!-- Скрытая столбчатая диаграмма для сравнения -->
+                <div class="comparison-bars" id="comparisonBars" style="display: none;">
+                    <div class="comparison-bar">
+                        <div class="bar-label">Зарплата</div>
+                        <div class="bar-container">
+                            <div class="bar-fill bar-fill-1" style="width: 55%;"></div>
+                        </div>
+                        <div class="bar-value">55%</div>
+                    </div>
+                    <div class="comparison-bar">
+                        <div class="bar-label">Фриланс</div>
+                        <div class="bar-container">
+                            <div class="bar-fill bar-fill-2" style="width: 20%;"></div>
+                        </div>
+                        <div class="bar-value">20%</div>
+                    </div>
+                    <div class="comparison-bar">
+                        <div class="bar-label">Инвестиции</div>
+                        <div class="bar-container">
+                            <div class="bar-fill bar-fill-3" style="width: 15%;"></div>
+                        </div>
+                        <div class="bar-value">15%</div>
+                    </div>
+                    <div class="comparison-bar">
+                        <div class="bar-label">Аренда</div>
+                        <div class="bar-container">
+                            <div class="bar-fill bar-fill-4" style="width: 10%;"></div>
+                        </div>
+                        <div class="bar-value">10%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-container">
+                <h2 class="form-title">История доходов</h2>
+
+                <div class="form-row" style="margin-bottom: 20px;">
+                    <div class="form-group">
+                        <label for="filterPeriod">Период</label>
+                        <select id="filterPeriod" class="form-control">
+                            <option value="current_month">Текущий месяц</option>
+                            <option value="last_month">Прошлый месяц</option>
+                            <option value="last_3_months">Последние 3 месяца</option>
+                            <option value="current_year">Текущий год</option>
+                            <option value="all">За все время</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="filterSource">Источник дохода</label>
+                        <select id="filterSource" class="form-control">
+                            <option value="">Все источники</option>
+                            <option value="salary">Зарплата</option>
+                            <option value="freelance">Фриланс</option>
+                            <option value="investment">Инвестиционный доход</option>
+                            <option value="rental">Арендная плата</option>
+                            <option value="business">Бизнес</option>
+                        </select>
+                    </div>
+                </div>
+
+                <table  class="data-table">
+                    <thead>
+                    <tr>
+                        <th>Дата</th>
+                        <th>Источник</th>
+                        <th>Описание</th>
+                        <th>Сумма</th>
+                        <th>Периодичность</th>
+                        <th>Действия</th>
+                    </tr>
+                    </thead>
+                    <tbody th:each="income: ${allIncome}">
+                    <tr>
+                        <td th:text="${income.date}"></td>
+                        <td th:text="${income.source.translateToRussianLanguage(income.source)}"></td>
+                        <td th:text="${income.description}"></td>
+                        <td th:text="${income.sum}" style="color: #4CAF50; font-weight: 600;"></td>
+                        <td th:text="${income.frequency.translateToRussianLanguage(income.frequency)}"></td>
+                        <td class="actions-cell">
+                            <button class="btn-action btn-edit">Изменить</button>
+                            <button class="btn-action btn-delete">Удалить</button>
+                        </td>
+                    </tr>
+                    </tbody>
+                    <tfoot>
+                    <tr>
+                        <td colspan="3" style="text-align: right; font-weight: 600;">Итого: </td>
+                        <td th:text="${sumAllIncomes}" style="color: #4CAF50; font-weight: 700;"></td>
+                        <td colspan="2"></td>
+                    </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <div class="form-container">
+                <h2 class="form-title">Регулярные доходы (подписки)</h2>
+                <form id="recurringIncomeForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="recurringSource">Источник регулярного дохода</label>
+                            <input type="text" id="recurringSource" class="form-control" placeholder="Например: Зарплата в компании X" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="recurringAmount">Сумма (₽)</label>
+                            <input type="number" id="recurringAmount" class="form-control" placeholder="0" min="0" step="0.01" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="recurringStartDate">Дата начала</label>
+                            <input type="date" id="recurringStartDate" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="recurringEndDate">Дата окончания (опционально)</label>
+                            <input type="date" id="recurringEndDate" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recurringNotes">Примечания</label>
+                        <textarea id="recurringNotes" class="form-control" rows="2" placeholder="Дополнительная информация"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">Добавить регулярный доход</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon">FA</div>
+                        <span style="color: white">FinAnalyzer</span>
+                    </a>
+                    <p>Сервис анализа финансовых сбережений для разумного управления вашими финансами.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Навигация</h3>
+                    <ul>
+                        <li><a href="dashboard.html">Панель управления</a></li>
+                        <li><a href="income.html">Доходы</a></li>
+                        <li><a href="expenses.html">Расходы</a></li>
+                        <li><a href="savings.html">Сбережения</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> support@finanalyzer.ru</li>
+                        <li><i class="fas fa-phone"></i> +7 (800) 123-45-67</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2023 FinAnalyzer. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+<script src="/js/private/charts.js"></script>
+</body>
+</html>

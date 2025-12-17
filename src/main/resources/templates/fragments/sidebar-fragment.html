@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sidebar Fragment</title>
+</head>
+<body>
+    <div th:fragment="sidebar-fragment (firstName, lastName, menuItem)" class="sidebar">
+        <div class="sidebar-header">
+            <div class="user-info">
+                <div class="user-avatar">ИИ</div>
+                <div class="user-details">
+                    <h3>[[${firstName}]] [[${lastName}]]</h3>
+                    <p>Основной аккаунт</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar-menu">
+            <a href="/control-panel" th:classappend="${#strings.toLowerCase(menuItem) == 'control-panel' ? 'menu-item active' : 'menu-item'}">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Обзор</span>
+            </a>
+            <a href="/income" th:classappend="${#strings.toLowerCase(menuItem) == 'income-panel' ? 'menu-item active' : 'menu-item'}">
+                <i class="fas fa-money-bill-wave"></i>
+                <span>Доходы</span>
+            </a>
+            <a href="expenses.html" class="menu-item">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Расходы</span>
+            </a>
+            <a href="savings.html" class="menu-item">
+                <i class="fas fa-piggy-bank"></i>
+                <span>Сбережения</span>
+            </a>
+            <a href="investments.html" class="menu-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Инвестиции</span>
+            </a>
+            <a href="goals.html" class="menu-item">
+                <i class="fas fa-bullseye"></i>
+                <span>Цели</span>
+            </a>
+            <a href="profile.html" class="menu-item">
+                <i class="fas fa-user-cog"></i>
+                <span>Настройки</span>
+            </a>
+        </div>
+
+        <div class="logout-btn">
+            <a href="/logout" class="btn btn-block">
+                <i class="fas fa-sign-out-alt"></i>
+                Выйти
+            </a>
+        </div>
+    </div>
+</body>
+</html>

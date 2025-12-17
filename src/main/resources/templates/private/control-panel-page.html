@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель управления - FinAnalyzer</title>
+    <link rel="stylesheet" href="/css/public/style.css">
+    <link rel="stylesheet" href="/css/private/control-panel-page.css">
+    <link rel="stylesheet" href="/css/public/responsive.css">
+    <link rel="stylesheet" href="/css/fragments/sidebar-fragment.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="container">
+        <a href="/" class="logo">
+            <div class="logo-icon">FA</div>
+            <span>FinAnalyzer</span>
+        </a>
+        <div class="nav-links">
+            <a href="/control-panel" class="btn btn-outline">Панель управления</a>
+            <a href="profile.html" class="btn">Профиль</a>
+            <a href="/logout" class="btn btn-accent">Выйти</a>
+        </div>
+        <div class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
+
+<div class="mobile-menu">
+    <div class="mobile-menu-content">
+        <a href="/">Панель управления</a>
+        <a href="profile.html">Профиль</a>
+        <a href="/logout">Выйти</a>
+    </div>
+</div>
+<div class="overlay"></div>
+
+<div class="main-container">
+
+    <div th:replace="fragments/sidebar-fragment.html :: sidebar-fragment (firstName=${firstName}, lastName=${lastName}, menuItem='control-panel')"></div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <h1>Панель управления</h1>
+            <p>Обзор ваших финансов за текущий месяц</p>
+        </div>
+
+        <div class="stats-cards">
+            <div class="stat-card">
+                <div class="stat-icon income">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>Доходы</h3>
+                    <div class="stat-amount">₽125,400</div>
+                    <div class="stat-change positive">+8.5% за месяц</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon expenses">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>Расходы</h3>
+                    <div class="stat-amount">₽78,200</div>
+                    <div class="stat-change negative">+12.3% за месяц</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon savings">
+                    <i class="fas fa-piggy-bank"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>Сбережения</h3>
+                    <div class="stat-amount">₽245,000</div>
+                    <div class="stat-change positive">+5.2% за месяц</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon investments">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>Инвестиции</h3>
+                    <div class="stat-amount">₽89,500</div>
+                    <div class="stat-change positive">+3.7% за месяц</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <h2 class="form-title">Динамика финансов</h2>
+            <div class="chart-placeholder">
+                График доходов и расходов за последние 6 месяцев
+            </div>
+        </div>
+
+        <div class="form-container">
+            <h2 class="form-title">Быстрое добавление операции</h2>
+            <form id="quickAddForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="operationType">Тип операции</label>
+                        <select id="operationType" class="form-control" required>
+                            <option value="">Выберите тип</option>
+                            <option value="income">Доход</option>
+                            <option value="expense">Расход</option>
+                            <option value="saving">Сбережение</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Сумма (₽)</label>
+                        <input type="number" id="amount" class="form-control" placeholder="0" min="0" step="0.01" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="category">Категория</label>
+                        <select id="category" class="form-control" required>
+                            <option value="">Выберите категорию</option>
+                            <option value="salary">Зарплата</option>
+                            <option value="freelance">Фриланс</option>
+                            <option value="food">Еда</option>
+                            <option value="transport">Транспорт</option>
+                            <option value="entertainment">Развлечения</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Дата</label>
+                        <input type="date" id="date" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Описание</label>
+                    <textarea id="description" class="form-control" rows="3" placeholder="Краткое описание операции"></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">Добавить операцию</button>
+                    <button type="reset" class="btn-cancel">Очистить</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="form-container">
+            <h2 class="form-title">Последние операции</h2>
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Дата</th>
+                    <th>Описание</th>
+                    <th>Категория</th>
+                    <th>Сумма</th>
+                    <th>Действия</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>15.10.2023</td>
+                    <td>Зарплата за октябрь</td>
+                    <td>Зарплата</td>
+                    <td style="color: #4CAF50; font-weight: 600;">+₽85,000</td>
+                    <td class="actions-cell">
+                        <button class="btn-action btn-edit">Изменить</button>
+                        <button class="btn-action btn-delete">Удалить</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>14.10.2023</td>
+                    <td>Пополнение инвестиционного счета</td>
+                    <td>Инвестиции</td>
+                    <td style="color: var(--accent-color); font-weight: 600;">-₽20,000</td>
+                    <td class="actions-cell">
+                        <button class="btn-action btn-edit">Изменить</button>
+                        <button class="btn-action btn-delete">Удалить</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>12.10.2023</td>
+                    <td>Продукты в супермаркете</td>
+                    <td>Еда</td>
+                    <td style="color: var(--accent-color); font-weight: 600;">-₽7,850</td>
+                    <td class="actions-cell">
+                        <button class="btn-action btn-edit">Изменить</button>
+                        <button class="btn-action btn-delete">Удалить</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>10.10.2023</td>
+                    <td>Фриланс-проект</td>
+                    <td>Фриланс</td>
+                    <td style="color: #4CAF50; font-weight: 600;">+₽25,000</td>
+                    <td class="actions-cell">
+                        <button class="btn-action btn-edit">Изменить</button>
+                        <button class="btn-action btn-delete">Удалить</button>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">FA</div>
+                    <span style="color: white">FinAnalyzer</span>
+                </a>
+                <p>Сервис анализа финансовых сбережений для разумного управления вашими финансами.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Навигация</h3>
+                <ul>
+                    <li><a href="dashboard.html">Панель управления</a></li>
+                    <li><a href="income.html">Доходы</a></li>
+                    <li><a href="expenses.html">Расходы</a></li>
+                    <li><a href="savings.html">Сбережения</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> support@finanalyzer.ru</li>
+                    <li><i class="fas fa-phone"></i> +7 (800) 123-45-67</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>&copy; 2023 FinAnalyzer. Все права защищены.</p>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,333 @@
+/* Стили для страниц входа и регистрации */
+
+.auth-section {
+    padding: 60px 0;
+    min-height: calc(100vh - 200px);
+    display: flex;
+    align-items: center;
+}
+
+.auth-section .container {
+    display: flex;
+    justify-content: space-between;
+    gap: 50px;
+    align-items: flex-start;
+}
+
+.auth-container {
+    flex: 1;
+    max-width: 500px;
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: 40px;
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    color: var(--text-color);
+}
+
+.auth-header p {
+    color: var(--text-light);
+    font-size: 1.1rem;
+}
+
+.auth-form {
+    margin-bottom: 20px;
+}
+
+.btn-block {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    font-size: 1.1rem;
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.remember-me input {
+    width: 18px;
+    height: 18px;
+}
+
+.remember-me label {
+    margin-bottom: 0;
+    cursor: pointer;
+}
+
+.forgot-password {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    margin: 25px 0;
+    color: var(--text-light);
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: #eee;
+}
+
+.auth-divider span {
+    padding: 0 15px;
+    font-size: 0.9rem;
+}
+
+.social-login {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: var(--border-radius);
+    border: 1px solid #ddd;
+    background-color: white;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.social-btn:hover {
+    background-color: #f9f9f9;
+}
+
+.social-btn.google {
+    color: #db4437;
+}
+
+.social-btn.yandex {
+    color: #ffcc00;
+}
+
+.social-btn i {
+    font-size: 1.2rem;
+}
+
+.auth-footer {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.auth-footer a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+.auth-info {
+    flex: 1;
+    max-width: 500px;
+    padding: 30px;
+    background-color: rgba(46, 139, 87, 0.05);
+    border-radius: var(--border-radius);
+}
+
+.auth-info h2 {
+    margin-bottom: 20px;
+    color: var(--primary-color);
+}
+
+.auth-info ul {
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.auth-info ul li {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.auth-info ul li i {
+    color: var(--primary-color);
+    margin-top: 3px;
+}
+
+.test-account {
+    background-color: white;
+    border-radius: var(--border-radius);
+    padding: 20px;
+    border-left: 4px solid var(--accent-color);
+}
+
+.test-account h3 {
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.test-account p {
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.form-error {
+    color: var(--accent-color);
+    font-size: 0.9rem;
+    margin-top: 5px;
+    min-height: 20px;
+}
+
+/* Дополнительные стили для регистрации */
+
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+.terms-agreement {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.terms-agreement input {
+    margin-top: 5px;
+}
+
+.terms-agreement label {
+    margin-bottom: 0;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.terms-agreement a {
+    color: var(--primary-color);
+}
+
+.security-info {
+    background-color: white;
+    border-radius: var(--border-radius);
+    padding: 20px;
+    border-left: 4px solid var(--primary-color);
+    margin-top: 30px;
+}
+
+.security-info h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    color: var(--text-color);
+}
+
+.security-info i {
+    color: var(--primary-color);
+}
+
+.auth-section .navbar {
+    margin-bottom: 40px;
+}
+
+/* Стили для кнопок навигации в мобильном меню */
+.mobile-menu-content .btn {
+    margin: 10px 0;
+    text-align: center;
+    border: none;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 12px;
+    border-radius: var(--border-radius);
+}
+
+.mobile-menu-content .btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.mobile-menu-content .btn-outline:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Улучшаем отображение навигации на страницах аутентификации */
+.auth-section .nav-links {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.auth-section .nav-links a:not(.btn) {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.auth-section .nav-links a:not(.btn):hover {
+    color: var(--primary-color);
+}
+
+/* Адаптивные стили для кнопок навигации */
+@media (max-width: 768px) {
+    .auth-section .nav-links {
+        display: none;
+    }
+
+    .mobile-menu-btn {
+        display: block;
+    }
+
+    .auth-section .navbar {
+        margin-bottom: 20px;
+    }
+}
+
+.error-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px;
+    background-color: rgba(255, 107, 107, 0.1);
+    border: 1px solid rgba(255, 107, 107, 0.3);
+    border-radius: 8px;
+    margin-bottom: 20px;
+    animation: fadeIn 0.3s ease;
+}
